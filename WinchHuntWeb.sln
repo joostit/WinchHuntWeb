@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.30621.155
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinchHuntWeb", "WinchHuntWeb\WinchHuntWeb.csproj", "{B036262E-AB84-4AB6-95B9-1F4656D13FC1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WinchHuntWeb", "WinchHuntWeb\WinchHuntWeb.csproj", "{B036262E-AB84-4AB6-95B9-1F4656D13FC1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinchHuntWeb.UnitTests", "WinchHuntWeb.UnitTests\WinchHuntWeb.UnitTests.csproj", "{F24BA501-FA9C-48C1-B644-A46925B95220}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{B036262E-AB84-4AB6-95B9-1F4656D13FC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B036262E-AB84-4AB6-95B9-1F4656D13FC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B036262E-AB84-4AB6-95B9-1F4656D13FC1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F24BA501-FA9C-48C1-B644-A46925B95220}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F24BA501-FA9C-48C1-B644-A46925B95220}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F24BA501-FA9C-48C1-B644-A46925B95220}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F24BA501-FA9C-48C1-B644-A46925B95220}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
