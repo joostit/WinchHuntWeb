@@ -23,40 +23,27 @@ namespace WinchHuntWeb.Controllers.Api
             this.foxService = foxService;
         }
 
-        // GET: api/<DevicesApi>
+        // GET: api/foxes
         [HttpGet]
         public async Task<IEnumerable<WinchHuntDevice>> Get()
         {
             return await foxService.GetFoxesAsync();
         }
 
-        // GET api/<DevicesApi>/5
+        // GET api/foxes/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public async Task<WinchHuntDevice> Get(string id)
         {
-            return "value";
+            return await foxService.GetFoxAsync(id);
         }
 
-        // POST api/<DevicesApi>
+        // POST api/foxes
         [HttpPost]
         public async Task Post([FromBody] FoxPost value)
         {
-
             await foxService.ProcessFoxUpdateAsync(value);
-
         }
 
-        // PUT api/<DevicesApi>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-
-        }
-
-        // DELETE api/<DevicesApi>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
-        }
+      
     }
 }

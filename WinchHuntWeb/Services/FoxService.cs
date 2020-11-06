@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography.Xml;
 using System.Threading.Tasks;
 using WinchHuntWeb.Models;
+using WinchHuntWeb.Models.Db;
 using WinchHuntWeb.Models.Dto;
 
 namespace WinchHuntWeb.Services
@@ -112,5 +113,19 @@ namespace WinchHuntWeb.Services
             existing.DeviceType = update.Device.DeviceType;
             existing.LastUpdate = update.LastUpdate;
     }
+
+        public async Task<WinchHuntDevice> GetFoxAsync(string id)
+        {
+            var dbObject = await context.Foxes.Where(f => f.DeviceId.Equals(id)).FirstOrDefaultAsync();
+
+            if (dbObject != null)
+            {
+                return CreateFoxDto(dbObject);
+            }
+            else
+            {
+                return null;
+            }
+        }
     }
 }

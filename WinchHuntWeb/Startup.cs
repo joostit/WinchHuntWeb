@@ -10,6 +10,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using WinchHuntWeb.Models;
+using WinchHuntWeb.Models.Db;
 using WinchHuntWeb.Services;
 
 namespace WinchHuntWeb
@@ -33,6 +34,7 @@ namespace WinchHuntWeb
 
             services.AddControllersWithViews();
         }
+
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)

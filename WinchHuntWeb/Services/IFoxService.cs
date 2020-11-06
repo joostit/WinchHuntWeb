@@ -11,5 +11,6 @@ namespace WinchHuntWeb.Services
     {
         Task ProcessFoxUpdateAsync(FoxPost post);
         Task<IEnumerable<WinchHuntDevice>> GetFoxesAsync();
+        Task<WinchHuntDevice> GetFoxAsync(string id);
     }
 }
