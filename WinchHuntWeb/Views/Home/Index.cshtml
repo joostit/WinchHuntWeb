@@ -1,8 +1,14 @@
 ﻿@{
+
     ViewData["Title"] = "Home Page";
 }
+@using System.Globalization;
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+    @foreach (var item in ViewData["Foxes"] as IEnumerable<WinchHuntWeb.Models.Dto.WinchHuntDevice>)
+    {
+        <a href="https://www.google.com/maps/search/?api=1&query=@item.Gps.Latitude.ToString(CultureInfo.InvariantCulture) ,@item.Gps.Longitude.ToString(CultureInfo.InvariantCulture)">@item.Device.Id</a>
+    }
+
 </div>

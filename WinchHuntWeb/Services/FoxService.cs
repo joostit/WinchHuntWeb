@@ -26,12 +26,12 @@ namespace WinchHuntWeb.Services
             List<WinchHuntDevice> retVal = new List<WinchHuntDevice>();
 
             await Task.Run(() =>
-           {
-               foreach (var fox in context.Foxes)
-               {
-                   retVal.Add(CreateFoxDto(fox));
-               }
-           });
+            {
+                foreach (var fox in context.Foxes)
+                {
+                    retVal.Add(CreateFoxDto(fox));
+                }
+            });
 
             return retVal;
         }
