@@ -46,7 +46,7 @@ function getMarkers() {
         for (var i = 0, len = res.length; i < len; i++) {
             //Do we have this marker already?
             if (markerStore.hasOwnProperty(res[i].device.id)) {
-                markerStore[res[i].id].setPosition(new google.maps.LatLng(res[i].position.lat, res[i].position.long));
+                markerStore[res[i].device.id].setPosition(new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude));
             } else {
                 var marker = new google.maps.Marker({
                     position: new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude),
