@@ -1,4 +1,6 @@
 ﻿
+const labels = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let labelIndex = 0;
 var markerStore  = {}
 var map;
 
@@ -43,14 +45,14 @@ function getMarkers() {
 
         for (var i = 0, len = res.length; i < len; i++) {
             //Do we have this marker already?
-            if (markerStore.hasOwnProperty(res[i].id)) {
+            if (markerStore.hasOwnProperty(res[i].device.id)) {
                 markerStore[res[i].id].setPosition(new google.maps.LatLng(res[i].position.lat, res[i].position.long));
             } else {
                 var marker = new google.maps.Marker({
                     position: new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude),
                     title: res[i].device.id,
                     map: map,
-                    label: res[i].device.id
+                    label: labels[labelIndex++ % labels.length]
                 });
                 markerStore[res[i].device.id] = marker;
             }
@@ -72,20 +74,28 @@ $(document).ready(function () {
 
 
 function doAutoZoom() {
-    //alert("Doing auto zoom");
 
     bounds = new google.maps.LatLngBounds();
 
+    if (Object.keys(markerStore).length > 1) {
+        for ([key, val] of Object.entries(markerStore)) {
 
-    for ([key, val] of Object.entries(markerStore)) {
+            loc = new google.maps.LatLng(val.position.lat(), val.position.lng());
+            bounds.extend(loc);
+        }
 
-        loc = new google.maps.LatLng(val.position.lat(), val.position.lng());
+        map.fitBounds(bounds);
+        map.panToBounds(bounds);
+    }
+    else {
+        item = Object.entries(markerStore)[0][1];
+        center = { lat: item.position.lat(), lng: item.position.lng() };
+        loc = new google.maps.LatLng(item.position.lat(), item.position.lng());
         bounds.extend(loc);
 
-        console.log(val.position.lat(), val.position.lng());
+        map.fitBounds(bounds);
+        map.panToBounds(bounds);
+
+        map.setZoom(15);
     }
-
-    map.fitBounds(bounds);
-    map.panToBounds(bounds);    
-
 }
