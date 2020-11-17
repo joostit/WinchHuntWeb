@@ -22,5 +22,13 @@ namespace WinchHuntWeb.Controllers
             ViewData["Foxes"] = await foxService.GetFoxesAsync();
             return View();
         }
+
+        public async Task<IActionResult> Privacy()
+        {
+            ViewData["Foxes"] = await foxService.GetFoxesAsync();
+            return View();
+        }
+
+
     }
 }

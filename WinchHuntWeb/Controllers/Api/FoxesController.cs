@@ -27,6 +27,7 @@ namespace WinchHuntWeb.Controllers.Api
         [HttpGet]
         public async Task<IEnumerable<WinchHuntDevice>> Get()
         {
+
             return await foxService.GetFoxesAsync();
         }
 

@@ -4,11 +4,24 @@
 }
 @using System.Globalization;
 
+<script src="/js/mapscontrol.js"></script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAYq9E0QENTISJ_dRolduQy9ywss-dmayM&callback=initMap&libraries=&v=weekly"
+        defer>
+</script>
+
+<div id="map"></div>
+
+<div id="jsonResponse">EMPTY...</div>
+
+
 <div class="text-center">
 
     @foreach (var item in ViewData["Foxes"] as IEnumerable<WinchHuntWeb.Models.Dto.WinchHuntDevice>)
     {
-        <a href="https://www.google.com/maps/search/?api=1&query=@item.Gps.Latitude.ToString(CultureInfo.InvariantCulture) ,@item.Gps.Longitude.ToString(CultureInfo.InvariantCulture)">@item.Device.Id</a>
+        <a href="https://www.google.com/maps/search/?api=1&query= @item.Gps.Latitude.ToString(CultureInfo.InvariantCulture) ,@item.Gps.Longitude.ToString(CultureInfo.InvariantCulture)">@item.Device.Id</a>
     }
 
 </div>
+
+
