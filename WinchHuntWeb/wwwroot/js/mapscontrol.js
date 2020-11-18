@@ -40,11 +40,13 @@ function initMap() {
 
     map.set('styles', mapStyle);
 
-    GeoMarker = new GeolocationMarker(map);
-
 }
 
 
+$(document).ready(function () {
+    getMarkers();
+    updateLocation();
+});
 
 
 function getMarkers() {
@@ -70,7 +72,7 @@ function getMarkers() {
 
 
         if (wasEmpty && Object.keys(markerStore).length != 0) {
-            doAutoZoom();
+            AddGeoMarkerAndAutoZoom();
         }
 
         window.setTimeout(getMarkers, INTERVAL);
@@ -78,12 +80,7 @@ function getMarkers() {
 }
 
 
-$(document).ready(function () {
-    getMarkers();
-});
-
-
-function doAutoZoom() {
+function AddGeoMarkerAndAutoZoom() {
 
     bounds = new google.maps.LatLngBounds();
 
@@ -93,19 +90,41 @@ function doAutoZoom() {
             loc = new google.maps.LatLng(val.position.lat(), val.position.lng());
             bounds.extend(loc);
         }
-
-        map.fitBounds(bounds);
-        map.panToBounds(bounds);
     }
     else {
         item = Object.entries(markerStore)[0][1];
-        center = { lat: item.position.lat(), lng: item.position.lng() };
         loc = new google.maps.LatLng(item.position.lat(), item.position.lng());
         bounds.extend(loc);
-
-        map.fitBounds(bounds);
-        map.panToBounds(bounds);
-
-        map.setZoom(15);
     }
+
+    map.fitBounds(bounds);
+    map.panToBounds(bounds);
+
+}
+
+
+function updateLocation() {
+
+
+    var GeoMarker = new GeolocationMarker();
+
+    GeoMarker.setCircleOptions({ fillColor: '#808080' });
+
+    google.maps.event.addListenerOnce(GeoMarker, 'position_changed', function () {
+        //map.setCenter(this.getPosition());
+        //map.fitBounds(this.getBounds());
+    });
+
+    google.maps.event.addListener(GeoMarker, 'geolocation_error', function (e) {
+        alert('There was an error obtaining your position. Make sure you gave persmission to this website use your current location and reload the page. Message: ' + e.message);
+    });
+
+
+    GeoMarker.setMap(map);
+
+    if (!navigator.geolocation) {
+        alert('Your browser does not support geolocation');
+    }
+
+
 }

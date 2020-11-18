@@ -28,8 +28,6 @@ namespace WinchHuntWeb.Services
 
             AddDebugFoxes(retVal);
 
-
-
             await Task.Run(() =>
             {
                 foreach (var fox in context.Foxes)
@@ -131,8 +129,6 @@ namespace WinchHuntWeb.Services
                 return null;
             }
         }
-
-
 
 
 
