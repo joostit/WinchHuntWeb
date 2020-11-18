@@ -3,6 +3,9 @@ const labels = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let labelIndex = 0;
 var markerStore  = {}
 var map;
+var GeoMarker;
+
+
 
 var mapStyle = [
     {
@@ -21,16 +24,23 @@ var markerStore = {};
 
 function initMap() {
 
-    // The location of Uluru
     const center = { lat: 52.278989, lng: 6.901048 };
-    // The map, centered at Uluru
+
     map = new google.maps.Map(document.getElementById("map"), {
         zoom: 8,
         center: center,
-        mapTypeId: 'satellite'
+        mapTypeId: 'satellite',
+        zoomControl: true,
+        mapTypeControl: false,
+        scaleControl: false,
+        streetViewControl: false,
+        rotateControl: false,
+        fullscreenControl: false
     });
 
     map.set('styles', mapStyle);
+
+    GeoMarker = new GeolocationMarker(map);
 
 }
 

@@ -4,15 +4,12 @@
 }
 @using System.Globalization;
 
-<script src="/js/mapscontrol.js"></script>
+<head>
 
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAYq9E0QENTISJ_dRolduQy9ywss-dmayM&callback=initMap&libraries=&v=weekly"
-        defer>
-</script>
+
+</head>
 
 <div id="map"></div>
-
-<div id="jsonResponse">EMPTY...</div>
 
 
 <div class="text-center">
@@ -25,3 +22,10 @@
 </div>
 
 
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAYq9E0QENTISJ_dRolduQy9ywss-dmayM&callback=initMap&libraries=&v=weekly"
+        defer>
+</script>
+<script src="/js/geolocation-marker.js"
+        defer></script>
+<script src="/js/mapscontrol.js"
+        ></script>
