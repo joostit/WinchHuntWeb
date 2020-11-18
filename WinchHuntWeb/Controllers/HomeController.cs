@@ -17,15 +17,13 @@ namespace WinchHuntWeb.Controllers
             this.foxService = foxService;
         }
 
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            ViewData["Foxes"] = await foxService.GetFoxesAsync();
             return View();
         }
 
-        public async Task<IActionResult> Privacy()
+        public IActionResult Privacy()
         {
-            ViewData["Foxes"] = await foxService.GetFoxesAsync();
             return View();
         }
 
