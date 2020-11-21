@@ -57,16 +57,18 @@ function getMarkers() {
 
         for (var i = 0, len = res.length; i < len; i++) {
             //Do we have this marker already?
-            if (markerStore.hasOwnProperty(res[i].device.id)) {
-                markerStore[res[i].device.id].setPosition(new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude));
-            } else {
-                var marker = new google.maps.Marker({
-                    position: new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude),
-                    title: res[i].device.id,
-                    map: map,
-                    label: labels[labelIndex++ % labels.length]
-                });
-                markerStore[res[i].device.id] = marker;
+            if (res[i].gps.hasFix) {
+                if (markerStore.hasOwnProperty(res[i].device.id)) {
+                    markerStore[res[i].device.id].setPosition(new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude));
+                } else {
+                    var marker = new google.maps.Marker({
+                        position: new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude),
+                        title: res[i].device.id,
+                        map: map,
+                        label: labels[labelIndex++ % labels.length]
+                    });
+                    markerStore[res[i].device.id] = marker;
+                }
             }
         }
 

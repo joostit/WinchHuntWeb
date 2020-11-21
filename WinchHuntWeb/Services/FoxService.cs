@@ -26,7 +26,7 @@ namespace WinchHuntWeb.Services
         {
             List<WinchHuntDevice> retVal = new List<WinchHuntDevice>();
 
-            AddDebugFoxes(retVal);
+            //AddDebugFoxes(retVal);
 
             await Task.Run(() =>
             {
