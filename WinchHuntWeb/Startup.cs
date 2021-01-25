@@ -31,6 +31,7 @@ namespace WinchHuntWeb
                opt.UseInMemoryDatabase("Devices"));
 
             services.AddScoped<IFoxService, FoxService>();
+            services.AddScoped<IHunterService, HunterService>();
 
             services.AddControllersWithViews();
         }

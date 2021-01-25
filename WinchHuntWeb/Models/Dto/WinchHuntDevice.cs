@@ -18,5 +18,6 @@ namespace WinchHuntWeb.Models.Dto
         /// </summary>
         public DateTime LastUpdate { get; set; }
 
+
     }
 }

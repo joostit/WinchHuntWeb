@@ -14,5 +14,7 @@ namespace WinchHuntWeb.Models.Db
         }
 
         public DbSet<DbFox> Foxes { get; set; }
+
+        public DbSet<DbHunter> Hunters { get; set; }
     }
 }
