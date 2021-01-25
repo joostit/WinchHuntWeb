@@ -32,6 +32,7 @@ namespace WinchHuntWeb
 
             services.AddScoped<IFoxService, FoxService>();
             services.AddScoped<IHunterService, HunterService>();
+            services.AddScoped<IAccessService, AccessService>();
 
             services.AddControllersWithViews();
         }

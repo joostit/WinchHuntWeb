@@ -17,31 +17,48 @@ namespace WinchHuntWeb.Controllers.Api
 
         private readonly IHunterService hunterService;
 
-        public UplinkController(IFoxService foxService, IHunterService hunterService)
+        private readonly IAccessService accessService;
+
+        public UplinkController(IFoxService foxService, 
+            IHunterService hunterService,
+            IAccessService accessService)
         {
             this.foxService = foxService;
             this.hunterService = hunterService;
+            this.accessService = accessService;
         }
+
 
         // POST api/uplink
         [HttpPost]
-        public async Task Post([FromBody] UplinkPost value)
+        public async Task<IActionResult> Post([FromBody] UplinkPost postBody)
         {
-            if (value == null) return;
+            if (postBody == null) return BadRequest();
 
-
-            // ToDo: Add API Key check
-
-
-            if (value.Hunter != null)
+            if (postBody.AccessToken == null)
             {
-                await hunterService.SetHunter(value.Hunter);
+                return Unauthorized();
             }
 
-            if (value.Devices != null)
+            if (postBody.Devices == null)
             {
-                await foxService.ProcessFoxUpdateAsync(value);
+                return BadRequest();
             }
+
+            if (!accessService.IsUplinkAllowed(postBody.AccessToken))
+            {
+                return StatusCode(403, "Invalid API Access Token");
+            }
+
+
+            if (postBody.Hunter != null)
+            {
+                await hunterService.SetHunter(postBody.Hunter);
+            }
+
+            await foxService.ProcessFoxUpdateAsync(postBody);
+
+            return Ok();
         }
 
     }
