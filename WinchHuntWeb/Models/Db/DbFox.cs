@@ -80,5 +80,10 @@ namespace WinchHuntWeb.Models.Db
         /// </summary>
         public DateTime LastUpdate { get; set; }
 
+        /// <summary>
+        /// Gets or sets the RSSI value for the last transmission that was received
+        /// </summary>
+        public int LastRssi { get; set; }
+
     }
 }

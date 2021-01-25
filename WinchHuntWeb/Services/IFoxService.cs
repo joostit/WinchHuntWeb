@@ -9,8 +9,8 @@ namespace WinchHuntWeb.Services
 {
     public interface IFoxService
     {
-        Task ProcessFoxUpdateAsync(FoxPost post);
-        Task<IEnumerable<WinchHuntDevice>> GetFoxesAsync();
-        Task<WinchHuntDevice> GetFoxAsync(string id);
+        Task ProcessFoxUpdateAsync(UplinkPost post);
+        Task<IEnumerable<WinchFox>> GetFoxesAsync();
+        Task<WinchFox> GetFoxAsync(string id);
     }
 }

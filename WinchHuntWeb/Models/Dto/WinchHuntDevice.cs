@@ -9,11 +9,6 @@ namespace WinchHuntWeb.Models.Dto
     {
 
         /// <summary>
-        /// Gets last known GPS state information
-        /// </summary>
-        public GpsInfo Gps { get; set; } = new GpsInfo();
-
-        /// <summary>
         /// Gets Device information
         /// </summary>
         public DeviceInfo Device { get; set; } = new DeviceInfo();

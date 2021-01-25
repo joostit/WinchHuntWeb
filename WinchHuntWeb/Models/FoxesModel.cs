@@ -9,7 +9,7 @@ namespace WinchHuntWeb.Models
     public class FoxesModel
     {
 
-        IEnumerable<WinchHuntDevice> Foxes { get; set; } = new List<WinchHuntDevice>();
+        IEnumerable<WinchFox> Foxes { get; set; } = new List<WinchFox>();
 
     }
 }

@@ -25,7 +25,7 @@ namespace WinchHuntWeb.Controllers.Api
 
         // GET: api/foxes
         [HttpGet]
-        public async Task<IEnumerable<WinchHuntDevice>> Get()
+        public async Task<IEnumerable<WinchFox>> Get()
         {
 
             return await foxService.GetFoxesAsync();
@@ -33,18 +33,11 @@ namespace WinchHuntWeb.Controllers.Api
 
         // GET api/foxes/5
         [HttpGet("{id}")]
-        public async Task<WinchHuntDevice> Get(string id)
+        public async Task<WinchFox> Get(string id)
         {
             return await foxService.GetFoxAsync(id);
         }
 
-        // POST api/foxes
-        [HttpPost]
-        public async Task Post([FromBody] FoxPost value)
-        {
-            await foxService.ProcessFoxUpdateAsync(value);
-        }
 
-      
     }
 }

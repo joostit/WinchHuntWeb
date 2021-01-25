@@ -22,9 +22,9 @@ namespace WinchHuntWeb.Services
         }
 
 
-        public async Task<IEnumerable<WinchHuntDevice>> GetFoxesAsync()
+        public async Task<IEnumerable<WinchFox>> GetFoxesAsync()
         {
-            List<WinchHuntDevice> retVal = new List<WinchHuntDevice>();
+            List<WinchFox> retVal = new List<WinchFox>();
 
             //AddDebugFoxes(retVal);
 
@@ -39,9 +39,9 @@ namespace WinchHuntWeb.Services
             return retVal;
         }
 
-        private WinchHuntDevice CreateFoxDto(DbFox fox)
+        private WinchFox CreateFoxDto(DbFox fox)
         {
-            WinchHuntDevice dto = new WinchHuntDevice();
+            WinchFox dto = new WinchFox();
 
             dto.Gps.Latitude = fox.Latitude;
             dto.Gps.Longitude = fox.Longitude;
@@ -61,7 +61,7 @@ namespace WinchHuntWeb.Services
         }
 
 
-        public async Task ProcessFoxUpdateAsync(FoxPost post)
+        public async Task ProcessFoxUpdateAsync(UplinkPost post)
         {
 
             List<DbFox> foxesToRemove = new List<DbFox>();
@@ -99,7 +99,7 @@ namespace WinchHuntWeb.Services
             await context.SaveChangesAsync();
         }
 
-        private void UpdateExistingFox(DbFox existing, WinchHuntDevice update)
+        private void UpdateExistingFox(DbFox existing, WinchFox update)
         {
             existing.Latitude = update.Gps.Latitude;
             existing.Longitude = update.Gps.Longitude;
@@ -116,7 +116,7 @@ namespace WinchHuntWeb.Services
             existing.LastUpdate = update.LastUpdate;
         }
 
-        public async Task<WinchHuntDevice> GetFoxAsync(string id)
+        public async Task<WinchFox> GetFoxAsync(string id)
         {
             var dbObject = await context.Foxes.Where(f => f.DeviceId.Equals(id)).FirstOrDefaultAsync();
 
@@ -133,11 +133,11 @@ namespace WinchHuntWeb.Services
 
 
         [Conditional("DEBUG")]
-        private void AddDebugFoxes(List<WinchHuntDevice> retVal)
+        private void AddDebugFoxes(List<WinchFox> retVal)
         {
 
             retVal.Add(
-                new WinchHuntDevice()
+                new WinchFox()
                 {
                     Device = new DeviceInfo()
                     {
@@ -161,7 +161,7 @@ namespace WinchHuntWeb.Services
                 });
 
             retVal.Add(
-                new WinchHuntDevice()
+                new WinchFox()
                 {
                     Device = new DeviceInfo()
                     {
@@ -185,7 +185,7 @@ namespace WinchHuntWeb.Services
                 });
 
             retVal.Add(
-                new WinchHuntDevice()
+                new WinchFox()
                 {
                     Device = new DeviceInfo()
                     {
@@ -209,7 +209,7 @@ namespace WinchHuntWeb.Services
                 });
 
             retVal.Add(
-                new WinchHuntDevice()
+                new WinchFox()
                 {
                     Device = new DeviceInfo()
                     {
