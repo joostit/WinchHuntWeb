@@ -5,21 +5,48 @@
 @using System.Globalization;
 
 <head>
+    
+
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAYq9E0QENTISJ_dRolduQy9ywss-dmayM&callback=initMap&libraries=&v=weekly"
             defer></script>
-    <script src="/js/geolocation-marker.js"
-            defer ></script>
-    <script src="/js/mapscontrol.js" ></script>
+    <script src="~/js/geolocation-marker.js"
+            defer></script>
+    <script src="~/js/mapscontrol.js"></script>
 
 
 </head>
 
 <div id="map"></div>
 
-
-<div class="text-center">
-
-
+<div id="markerDetailsView">
+    <table id="markerTable" class="table table-borderless table-sm" style="table-layout:auto; visibility: hidden;" >
+        <colgroup>
+            <col style="white-space: nowrap; text-align: right; border-collapse: collapse" >
+            <col style="width: 80%">
+        </colgroup>
+            <tbody>
+                <tr>
+                    <th style="border-top-style:none;" scope="row"></th>
+                    <td style="border-top-style:none;" id="labelCell">X</td>
+                </tr>
+                <tr>
+                    <th style="border-top-style:none;" scope="row">Name:</th>
+                    <td style="border-top-style:none;" id="nameCell"></td>
+                </tr>
+                <tr>
+                    <th style="border-top-style:none;" scope="row">ID:</th>
+                    <td style="border-top-style:none;" id="idCell"></td>
+                </tr>
+                <tr>
+                    <th style="border-top-style:none;" scope="row">RSSI:</th>
+                    <td style="border-top-style:none;" id="rssiCell"></td>
+                </tr>
+                <tr>
+                    <th style="border-top-style:none;">Last seen:</th>
+                    <td style="border-top-style:none;" id="ageCell"></td>
+                </tr>
+            </tbody>
+    </table>
 </div>
 
 

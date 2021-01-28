@@ -40,6 +40,10 @@ function initMap() {
 
     map.set('styles', mapStyle);
 
+    map.addListener("click", () => {
+        mapClicked();
+    });
+
 }
 
 
@@ -56,18 +60,25 @@ function getMarkers() {
     $.get('/api/foxes', {}, function (res, resp) {
 
         for (var i = 0, len = res.length; i < len; i++) {
-            //Do we have this marker already?
-            if (res[i].gps.hasFix) {
-                if (markerStore.hasOwnProperty(res[i].device.id)) {
-                    markerStore[res[i].device.id].setPosition(new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude));
+
+            let rxDevice = res[i];
+
+            if (rxDevice.gps.hasFix) {
+                if (markerStore.hasOwnProperty(rxDevice.device.id)) {
+                    markerStore[rxDevice.device.id].setPosition(new google.maps.LatLng(rxDevice.gps.latitude, rxDevice.gps.longitude));
                 } else {
+                    let label = labels[labelIndex++ % labels.length];
                     var marker = new google.maps.Marker({
-                        position: new google.maps.LatLng(res[i].gps.latitude, res[i].gps.longitude),
-                        title: res[i].device.id,
+                        position: new google.maps.LatLng(rxDevice.gps.latitude, rxDevice.gps.longitude),
+                        title: rxDevice.device.id,
                         map: map,
-                        label: labels[labelIndex++ % labels.length]
+                        label: label
+                        
                     });
-                    markerStore[res[i].device.id] = marker;
+                    marker.addListener("click", () => {
+                        showDeviceData(label, rxDevice);
+                    });
+                    markerStore[rxDevice.device.id] = marker;
                 }
             }
         }
@@ -129,4 +140,21 @@ function updateLocation() {
     }
 
 
+}
+
+
+function showDeviceData(label, device) {
+    console.log("marker clicked");
+    labelCell.innerHTML = label;
+    nameCell.innerHTML = device.device.name;
+    idCell.innerHTML = device.device.id;
+    rssiCell.innerHTML = device.lastRssi + " dB";
+    ageCell.innerHTML = device.lastUpdate;
+
+    markerTable.style.visibility = "visible";
+}
+
+
+function mapClicked() {
+    markerTable.style.visibility = "hidden";
 }
